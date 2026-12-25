@@ -1,0 +1,7 @@
+! My Adblock custom rules
+
+||ads.example.com^
+||tracking.example.com^
+||analytics.example.com^
+
+@@||safe.example.com^
