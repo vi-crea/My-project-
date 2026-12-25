@@ -1,3 +1,6 @@
-[workspace]
-members = ["my-adblock"]
-resolver = "2"
+[package]
+name = "my-adblock"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
