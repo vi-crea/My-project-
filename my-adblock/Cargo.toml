@@ -1,0 +1,3 @@
+[workspace]
+members = ["my-adblock"]
+resolver = "2"
