@@ -4,7 +4,6 @@ use crate::rules::Rule;
 
 use hickory_proto::op::{Message, MessageType, ResponseCode};
 use hickory_proto::rr::{Name, RData, Record, RecordType};
-use hickory_proto::serialize::binary::BinDecodable;
 
 use std::collections::HashMap;
 use std::fs;

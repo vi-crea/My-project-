@@ -1,4 +1,3 @@
-
 use crate::rules::{Rule, RuleType};
 
 #[derive(Debug, PartialEq)]
@@ -31,4 +30,3 @@ impl AdBlockEngine {
         decision
     }
 }
-

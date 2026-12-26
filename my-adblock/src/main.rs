@@ -1,26 +1,15 @@
-
+mod dashboard;
+mod dns_server;
 mod engine;
+mod parser;
 mod rules;
+mod statistics;
 
-use engine::AdBlockEngine;
-use rules::{Rule, RuleType};
 fn main() {
-    let rules = vec![
-        Rule::new("ads.example.com", RuleType::Block),
-        Rule::new("tracking.example.com", RuleType::Block),
-        Rule::new("safe.example.com", RuleType::Allow),
-    ];
+    dashboard::start();
 
-    let engine = AdBlockEngine::new(rules);
-
-    let domains = [
-        "ads.example.com",
-        "tracking.example.com",
-        "safe.example.com",
-        "google.com",
-    ];
-
-    for domain in domains {
-        println!("{} -> {:?}", domain, engine.check(domain));
+    if let Err(error) = dns_server::start() {
+        eprintln!("Server error: {error}");
+        std::process::exit(1);
     }
 }
