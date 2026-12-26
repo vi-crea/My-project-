@@ -39,14 +39,45 @@ fn load_rules() -> Vec<Rule> {
 }
 
 fn forward(packet: &[u8], upstream: SocketAddr) -> Option<Vec<u8>> {
-    let socket = UdpSocket::bind("0.0.0.0:0").ok()?;
-    socket.set_read_timeout(Some(Duration::from_secs(4))).ok()?;
-    socket.send_to(packet, upstream).ok()?;
+    let backup: SocketAddr = "8.8.8.8:53".parse().ok()?;
+    let servers = [upstream, backup];
 
-    let mut buffer = [0u8; 4096];
-    let (size, _) = socket.recv_from(&mut buffer).ok()?;
+    for server in servers {
+        let result = (|| {
+            let socket = UdpSocket::bind("0.0.0.0:0").ok()?;
+            socket.set_read_timeout(Some(Duration::from_secs(3))).ok()?;
+            socket.send_to(packet, server).ok()?;
 
-    Some(buffer[..size].to_vec())
+            let mut buffer = [0u8; 4096];
+            let (size, _) = socket.recv_from(&mut buffer).ok()?;
+
+            if size < 12 {
+                return None;
+            }
+
+            let response = Message::from_vec(&buffer[..size]).ok()?;
+
+            if response.message_type() != MessageType::Response {
+                return None;
+            }
+
+            if response.id() != u16::from_be_bytes([packet[0], packet[1]]) {
+                return None;
+            }
+
+            Some(buffer[..size].to_vec())
+        })();
+
+        if let Some(response) = result {
+            println!("[DNS UPSTREAM] {server}");
+            return Some(response);
+        }
+
+        eprintln!("[DNS FAILOVER] {server} unavailable");
+    }
+
+    eprintln!("[DNS ERROR] All upstream servers failed");
+    None
 }
 
 fn process_packet(

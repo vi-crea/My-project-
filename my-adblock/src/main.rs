@@ -24,4 +24,3 @@ fn main() {
         println!("{} -> {:?}", domain, engine.check(domain));
     }
 }
-
