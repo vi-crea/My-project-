@@ -19,8 +19,8 @@ impl Rule {
     }
 
     pub fn matches(&self, domain: &str) -> bool {
-        let domain = domain.to_lowercase();
-        domain == self.domain
-            || domain.ends_with(&format!(".{}", self.domain))
+        let domain = domain.trim_end_matches('.').to_lowercase();
+
+        domain == self.domain || domain.ends_with(&format!(".{}", self.domain))
     }
 }

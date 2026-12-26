@@ -4,7 +4,6 @@ mod rules;
 
 use engine::AdBlockEngine;
 use rules::{Rule, RuleType};
-
 fn main() {
     let rules = vec![
         Rule::new("ads.example.com", RuleType::Block),

@@ -1,6 +1,8 @@
+
 [package]
 name = "my-adblock"
 version = "0.1.0"
-edition = "2024"
+edition = "2021"
 
 [dependencies]
+hickory-proto = "0.24"
