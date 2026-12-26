@@ -1,4 +1,4 @@
-! Custom blocking rules
+! My Adblock custom rules
 
 ||ads.example.com^
 ||tracking.example.com^
